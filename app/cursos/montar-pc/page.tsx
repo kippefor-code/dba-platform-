@@ -4,16 +4,17 @@ import { useState } from "react";
 
 export default function MontarPC() {
   const [regiao, setRegiao] = useState("fr");
+  const [moduloAberto, setModuloAberto] = useState<number | null>(0);
 
   const pecas = [
-    { nome: "CPU", modelo: "AMD Ryzen 7 7700X", funcao: "O cérebro do PC. Processa tudo." },
-    { nome: "GPU", modelo: "NVIDIA RTX 4070", funcao: "Renderiza jogos e gráficos. Essencial para gaming." },
-    { nome: "RAM", modelo: "32GB DDR5 5600MHz", funcao: "Memória de curto prazo. Quanto mais, melhor o multitasking." },
-    { nome: "Motherboard", modelo: "ASUS B650-PLUS", funcao: "Placa-mãe. Conecta todas as peças." },
-    { nome: "SSD", modelo: "1TB NVMe M.2", funcao: "Armazenamento rápido. O sistema e jogos ficam aqui." },
-    { nome: "Fonte", modelo: "750W 80 Plus Gold", funcao: "Alimenta todas as peças com energia estável." },
-    { nome: "Caixa", modelo: "Mid Tower com airflow", funcao: "Alojamento e refrigeração do PC." },
-    { nome: "Cooler CPU", modelo: "Air cooler duplo", funcao: "Evita o CPU de aquecer em jogos exigentes." },
+    { nome: "CPU", modelo: "AMD Ryzen 7 7700X", funcao: "O cérebro do PC. Processa todos os cálculos e instruções.", preco: "320€", img: "🧠" },
+    { nome: "GPU", modelo: "NVIDIA RTX 4070", funcao: "Placa gráfica dedicada. Renderiza jogos, vídeos e IA.", preco: "580€", img: "🎮" },
+    { nome: "RAM", modelo: "32GB DDR5 5600MHz", funcao: "Memória de curto prazo. Quanto mais, melhor o multitasking.", preco: "90€", img: "⚡" },
+    { nome: "Motherboard", modelo: "ASUS B650-PLUS", funcao: "Placa-mãe. Conecta e comunica todas as peças entre si.", preco: "150€", img: "🔌" },
+    { nome: "SSD", modelo: "1TB NVMe M.2", funcao: "Armazenamento ultrarrápido. O sistema e jogos ficam aqui.", preco: "70€", img: "💾" },
+    { nome: "Fonte", modelo: "750W 80 Plus Gold", funcao: "Alimenta todas as peças com energia estável e segura.", preco: "85€", img: "🔋" },
+    { nome: "Caixa", modelo: "Mid Tower com airflow", funcao: "Alojamento com ventilação. Mantém tudo fresco.", preco: "60€", img: "📦" },
+    { nome: "Cooler CPU", modelo: "Air cooler duplo torre", funcao: "Dissipa o calor do processador em jogos exigentes.", preco: "45€", img: "❄️" },
   ];
 
   const lojas: Record<string, { nome: string; url: string; nota: string }[]> = {
@@ -34,119 +35,136 @@ export default function MontarPC() {
     ],
     ao: [
       { nome: "Jumia Angola", url: "https://jumia.co.ao", nota: "Entrega nacional" },
-      { nome: "Shoprite Candando", url: "https://candando.com", nota: "Luanda e outras cidades" },
+      { nome: "Candando", url: "https://candando.com", nota: "Luanda e outras cidades" },
       { nome: "Amazon.fr (importação)", url: "https://amazon.fr", nota: "Envio para Angola, cuidado com taxas" },
     ],
   };
 
-  const passos = [
-    "Prepara a motherboard: instala o CPU (alavanca para cima, alinha o triângulo), a RAM (encaixa até ouvir o clack) e o SSD M.2 (parafuso pequeno).",
-    "Coloca a motherboard dentro da caixa: usa os parafusos standoffs (nunca aperta demais).",
-    "Instala a fonte na parte de baixo ou topo da caixa, conforme o modelo.",
-    "Liga os cabos da fonte à motherboard: 24-pin principal + 8-pin CPU no topo.",
-    "Instala a GPU no slot PCIe mais alto. Liga os cabos de alimentação (6+2 pin).",
-    "Liga os cabos frontais da caixa (USB, áudio, botão power) à motherboard. Consulta o manual da board.",
-    "Primeiro arranque: entra na BIOS (tecla DEL ou F2), ativa o XMP/EXPO para a RAM correr na velocidade certa.",
-    "Instala o Windows a partir de uma pen USB. Driver da GPU primeiro, depois tudo o resto.",
+  const modulos = [
+    { titulo: "Módulo 1 — Peças explicadas", status: "gratis", conteudo: "CPU, GPU, RAM, motherboard, SSD, fonte, caixa e cooler. O que cada uma faz e por que importa." },
+    { titulo: "Módulo 2 — Escolher as peças certas", status: "gratis", conteudo: "Compatibilidade entre socket, chipset, DDR4 vs DDR5, PCIe 4.0 vs 5.0, e como não comprar peças incompatíveis." },
+    { titulo: "Módulo 3 — Ferramentas necessárias", status: "gratis", conteudo: "Chave Phillips, pasta térmica, organizador de cabos, pulseira antiestática (ou tocar num radiador)." },
+    { titulo: "Módulo 4 — Montar a motherboard", status: "bloqueado", conteudo: "Instalar CPU (alavanca AM5), RAM nos slots A2/B2, SSD M.2 no slot superior, e cooler com pasta térmica." },
+    { titulo: "Módulo 5 — Instalar na caixa", status: "bloqueado", conteudo: "Parafusos standoffs, I/O shield, encaixar a board, ligar front panel (power, reset, USB, áudio)." },
+    { titulo: "Módulo 6 — GPU e cabos de alimentação", status: "bloqueado", conteudo: "Slot PCIe x16, cabos 6+2 pin da fonte, e o erro clássico: ligar o monitor na motherboard em vez da GPU." },
+    { titulo: "Módulo 7 — Primeiro arranque e BIOS", status: "bloqueado", conteudo: "Entrar na BIOS (DEL/F2), ativar XMP/EXPO, verificar temperaturas, e boot order correto." },
+    { titulo: "Módulo 8 — Instalar Windows e drivers", status: "bloqueado", conteudo: "Pen USB bootável, instalação limpa, drivers GPU primeiro, depois chipset e áudio." },
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-16">
-      <div className="mb-2 text-sm text-gray-400">Curso A — Montagem de PC</div>
-      <h1 className="text-3xl font-bold mb-4">Montar PC Gaming 2025</h1>
-      <p className="text-gray-500 mb-8 leading-relaxed">
+    <div className="max-w-4xl mx-auto px-6 py-12">
+      <div className="mb-2 text-sm text-slate-400">Curso A — Montagem de PC Gaming</div>
+      <h1 className="text-3xl font-bold mb-3">Montar PC Gaming 2025</h1>
+      <p className="text-slate-500 mb-8 leading-relaxed max-w-2xl">
         Guia completo para montares o teu primeiro PC gaming com as peças mais procuradas de 2025. 
-        Do desempacotamento ao primeiro jogo.
+        Do desempacotamento ao primeiro jogo, passo a passo.
       </p>
 
-      {/* MÓDULO GRÁTIS */}
-      <div className="bg-green-50 border border-green-200 rounded-xl p-6 mb-10">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="px-2 py-1 bg-green-600 text-white text-xs font-bold rounded">GRÁTIS</span>
-          <span className="text-sm font-medium text-green-800">Módulo 1 — Peças explicadas</span>
+      {/* BANNER FREEMIUM */}
+      <div className="bg-green-50 border border-green-200 rounded-xl p-5 mb-10 flex items-start gap-4">
+        <div className="text-2xl">🎁</div>
+        <div>
+          <div className="font-semibold text-green-800 text-sm mb-1">3 módulos grátis disponíveis</div>
+          <p className="text-sm text-green-700">Aprende o básico sem pagar. Os módulos 4 a 8 desbloqueiam com o plano Pro (9,90€/mês).</p>
         </div>
-        <p className="text-sm text-green-700">Estás a ver o conteúdo gratuito. O plano Pro desbloqueia os passos de montagem em vídeo e o guia de overclock.</p>
       </div>
 
       {/* PEÇAS */}
-      <h2 className="text-xl font-bold mb-4">As 8 peças essenciais</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+      <h2 className="text-xl font-bold mb-5">As 8 peças essenciais</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
         {pecas.map((p, i) => (
-          <div key={i} className="border border-gray-200 rounded-lg p-4">
-            <div className="flex justify-between items-start mb-1">
-              <span className="font-semibold text-sm">{p.nome}</span>
-              <span className="text-xs text-gray-400">#{i + 1}</span>
+          <div key={i} className="bg-white border border-slate-200 rounded-xl p-4 flex items-start gap-3 hover:border-slate-400 transition">
+            <div className="text-2xl">{p.img}</div>
+            <div className="flex-1">
+              <div className="flex justify-between items-start">
+                <span className="font-semibold text-sm">{p.nome}</span>
+                <span className="text-xs font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">{p.preco}</span>
+              </div>
+              <div className="text-sm text-slate-700 font-medium">{p.modelo}</div>
+              <div className="text-xs text-slate-500 mt-1">{p.funcao}</div>
             </div>
-            <div className="text-sm text-gray-900 font-medium mb-1">{p.modelo}</div>
-            <div className="text-xs text-gray-500">{p.funcao}</div>
           </div>
         ))}
       </div>
 
+      {/* TOTAL */}
+      <div className="bg-slate-900 text-white rounded-xl p-5 mb-12 flex justify-between items-center">
+        <div>
+          <div className="text-sm text-slate-400">Orçamento total estimado</div>
+          <div className="text-2xl font-bold">~1.330€</div>
+        </div>
+        <div className="text-right">
+          <div className="text-sm text-slate-400">Preços por região abaixo</div>
+          <div className="text-xs text-slate-500">Varia consoante loja e promoções</div>
+        </div>
+      </div>
+
       {/* ONDE COMPRAR */}
-      <h2 className="text-xl font-bold mb-4">Onde comprar</h2>
-      <div className="flex gap-2 mb-4 flex-wrap">
+      <h2 className="text-xl font-bold mb-4">Onde comprar por região</h2>
+      <div className="flex gap-2 mb-5 flex-wrap">
         {[
-          { key: "fr", label: "França 🇫🇷" },
-          { key: "br", label: "Brasil 🇧🇷" },
-          { key: "pt", label: "Portugal 🇵🇹" },
-          { key: "ao", label: "Angola 🇦🇴" },
+          { key: "fr", label: "🇫🇷 França" },
+          { key: "br", label: "🇧🇷 Brasil" },
+          { key: "pt", label: "🇵🇹 Portugal" },
+          { key: "ao", label: "🇦🇴 Angola" },
         ].map((r) => (
           <button
             key={r.key}
             onClick={() => setRegiao(r.key)}
             className={`px-4 py-2 text-sm rounded-lg border transition ${
-              regiao === r.key
-                ? "bg-black text-white border-black"
-                : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"
+              regiao === r.key ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200 hover:border-slate-400"
             }`}
           >
             {r.label}
           </button>
         ))}
       </div>
-      <div className="space-y-3 mb-10">
+      <div className="space-y-3 mb-12">
         {lojas[regiao].map((loja, i) => (
-          <div key={i} className="flex items-center justify-between border border-gray-200 rounded-lg p-4">
+          <div key={i} className="flex items-center justify-between bg-white border border-slate-200 rounded-xl p-4">
             <div>
               <div className="font-medium text-sm">{loja.nome}</div>
-              <div className="text-xs text-gray-500">{loja.nota}</div>
+              <div className="text-xs text-slate-500">{loja.nota}</div>
             </div>
-            <a
-              href={loja.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 text-xs border border-gray-300 rounded-md hover:bg-gray-50 transition"
-            >
+            <a href={loja.url} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 text-xs border border-slate-300 rounded-md hover:bg-slate-50 transition">
               Visitar →
             </a>
           </div>
         ))}
       </div>
 
-      {/* PASSOS DE MONTAGEM — BLOQUEADO */}
-      <div className="relative">
-        <div className="absolute inset-0 bg-white/60 backdrop-blur-[1px] z-10 flex items-center justify-center rounded-xl">
-          <div className="bg-white border border-gray-200 rounded-xl p-6 text-center shadow-sm max-w-sm">
-            <div className="text-2xl mb-2">🔒</div>
-            <h3 className="font-bold mb-1">Passo a passo completo</h3>
-            <p className="text-sm text-gray-500 mb-4">8 passos detalhados com imagens e vídeos. Desbloqueia com o plano Pro.</p>
-            <button className="px-5 py-2 bg-black text-white text-sm rounded-lg hover:bg-gray-800 transition">
-              Desbloquear Pro — 9,90€/mês
-            </button>
-          </div>
-        </div>
-        <h2 className="text-xl font-bold mb-4">Passo a passo da montagem</h2>
-        <div className="space-y-4">
-          {passos.map((passo, i) => (
-            <div key={i} className="flex gap-4 border border-gray-200 rounded-lg p-4">
-              <div className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
-                {i + 1}
+      {/* MÓDULOS DO CURSO */}
+      <h2 className="text-xl font-bold mb-5">Conteúdo do curso</h2>
+      <div className="space-y-3">
+        {modulos.map((m, i) => (
+          <div key={i} className={`border rounded-xl overflow-hidden ${m.status === "gratis" ? "border-green-200" : "border-slate-200"}`}>
+            <button
+              onClick={() => setModuloAberto(moduloAberto === i ? null : i)}
+              className="w-full flex items-center justify-between p-4 text-left hover:bg-slate-50 transition"
+            >
+              <div className="flex items-center gap-3">
+                <span className={`text-xs font-bold px-2 py-1 rounded ${m.status === "gratis" ? "bg-green-100 text-green-700" : "bg-slate-100 text-slate-500"}`}>
+                  {m.status === "gratis" ? "GRÁTIS" : "PRO"}
+                </span>
+                <span className="font-medium text-sm">{m.titulo}</span>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed pt-1">{passo}</p>
-            </div>
-          ))}
-        </div>
+              <span className="text-slate-400 text-lg">{moduloAberto === i ? "−" : "+"}</span>
+            </button>
+            {moduloAberto === i && (
+              <div className="px-4 pb-4 pt-0">
+                <p className="text-sm text-slate-600 leading-relaxed">{m.conteudo}</p>
+                {m.status === "bloqueado" && (
+                  <div className="mt-3 p-3 bg-slate-50 rounded-lg border border-slate-200 text-center">
+                    <p className="text-xs text-slate-500 mb-2">🔒 Conteúdo bloqueado</p>
+                    <button className="px-4 py-1.5 bg-slate-900 text-white text-xs rounded-md hover:bg-slate-800 transition">
+                      Desbloquear Pro — 9,90€/mês
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );
