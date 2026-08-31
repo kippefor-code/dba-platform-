@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import ChatDBA from "./components/ChatDBA";
 
 export const metadata: Metadata = {
   title: "DBA — Don't Build Alone",
@@ -9,8 +10,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt">
+      <head>
+        <link rel="icon" type="image/png" href="/logo.png" />
+      </head>
       <body className="min-h-screen bg-slate-50 text-slate-900 font-sans">
-        <header className="sticky top-0 z-50 bg-slate-900 border-b border-slate-800">
+        <header className="sticky top-0 z-40 bg-slate-900 border-b border-slate-800">
           <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="/" className="flex items-center gap-3">
               <img src="/logo.png" alt="DBA" className="h-10 w-auto rounded-md" />
@@ -31,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         {children}
+        <ChatDBA />
         <footer className="border-t border-slate-200 bg-white mt-20">
           <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
             <div className="font-semibold text-slate-900">© 2025 DBA — Don't Build Alone</div>
